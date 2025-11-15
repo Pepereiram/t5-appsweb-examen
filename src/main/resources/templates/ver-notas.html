@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ver Notas</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/ver-notas.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+</head>
+<body>
+    <div th:replace="~{fragments/banner :: banner}"></div>
+<h1>Lista de Productos</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre Productor</th>
+            <th>Correo Electrónico</th>
+            <th>Nombre Comuna</th>
+            <th>Tipo Producto</th>
+            <th>Evaluación</th>
+            <th>Evaluar</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="producto : ${productos}">
+            <td th:text="${producto.nombreProductor}"></td>
+            <td th:text="${producto.emailProductor}"></td>
+            <td th:text="${comunas[producto.id]}"></td>
+            <td th:text="${producto.tipo}"></td>
+            <td>
+                <!-- Mostrar el promedio de notas si existe -->
+                <span th:if="${averageNotas[producto.id] != null and averageNotas[producto.id] > 0}" th:text="${averageNotas[producto.id]}"></span>
+                <!-- Mostrar el mensaje si no hay evaluaciones -->
+                <span th:if="${averageNotas[producto.id] == null or averageNotas[producto.id] == 0}" th:text="'No hay evaluaciones'"></span>
+            </td>
+            <td>
+                <!-- Botón para mostrar el formulario -->
+                <button type="button" th:data-product-id="${producto.id}">Evaluar</button>
+                <!-- Formulario de evaluación -->
+                <form class="evaluar-form" th:data-id="${producto.id}" action="/evaluar" method="post" style="display:none;">
+                    <input type="hidden" name="id_producto" th:value="${producto.id}"/>
+                    <select name="nota">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <button type="submit">Enviar evaluación</button>
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div>
+    <a th:if="${currentPage > 0}" th:href="@{/ver-notas(page=${currentPage - 1})}">Anterior</a>
+    <a th:if="${productos != null && productos.size() == 5}" th:href="@{/ver-notas(page=${currentPage + 1})}">Siguiente</a>
+</div>
+<script>
+document.querySelectorAll('button[data-product-id]').forEach(button => {
+    button.addEventListener('click', function() {
+        const productId = this.getAttribute('data-product-id');
+        showForm(productId);
+    });
+});
+
+function showForm(productId) {
+    // Ocultar todos los formularios
+    document.querySelectorAll('.evaluar-form').forEach(form => {
+        form.style.display = 'none';
+    });
+
+    // Mostrar el formulario correspondiente
+    const formToShow = Array.from(document.querySelectorAll('.evaluar-form')).find(form => form.getAttribute('data-id') === productId);
+    if (formToShow) {
+        formToShow.style.display = 'block';
+    } else {
+        console.error(`Formulario con id ${productId} no encontrado.`);
+    }
+}
+</script>
+</body>
+</html>

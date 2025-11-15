@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+</head>
+<body>
+    <h1>Bienvenido, administrador</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Foto</th>
+                <th>Descripción</th>
+                <th>Correo</th>
+                <th>Eliminar</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="foto : ${fotos}">
+                <td><img th:src="@{/uploads/small/{filename}.jpg(filename=${foto.nombreArchivo})}" alt="Foto" width="100"/></td>
+                <td th:text="${descripciones[foto.productoId]}">Descripción</td>
+                <td th:text="${correos[foto.productoId]}">Correo</td>
+                <td>
+                    <button type="button" th:data-foto-id="${foto.id}">Eliminar</button>
+                    <form class="delete-form" th:data-id="${foto.id}" action="/admin/eliminar" method="post" style="display:none;">
+                        <input type="hidden" name="fotoId" th:value="${foto.id}"/>
+                        <textarea name="motivo" maxlength="200" placeholder="Motivo para la eliminación" required></textarea>
+                        <button type="submit">Eliminar foto</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+<script>
+    document.querySelectorAll('button[data-foto-id]').forEach(button => {
+        button.addEventListener('click', function() {
+            const fotoId = this.getAttribute('data-foto-id');
+            showDeleteForm(fotoId);
+        });
+    });
+
+    function showDeleteForm(fotoId) {
+        // Ocultar todos los formularios
+        document.querySelectorAll('.delete-form').forEach(form => {
+            form.style.display = 'none';
+        });
+
+        // Mostrar el formulario correspondiente
+        const formToShow = Array.from(document.querySelectorAll('.delete-form')).find(form => form.getAttribute('data-id') === fotoId);
+        if (formToShow) {
+            formToShow.style.display = 'block';
+        } else {
+            console.error(`Formulario con id ${fotoId} no encontrado.`);
+        }
+    }
+</script>
+</body>
+</html>

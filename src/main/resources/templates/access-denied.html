@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso Denegado</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            width: 50%;
+            margin: 0 auto;
+        }
+        .message {
+            font-size: 24px;
+            color: #d9534f; /* Color rojo para el mensaje de error */
+        }
+        .link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #0275d8; /* Color azul para el botón */
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .link:hover {
+            background-color: #025aa5; /* Color más oscuro al pasar el ratón */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="message">¡Acceso Denegado! No tienes permiso para acceder a esta página.</p>
+        <a href="/" class="link">Volver al inicio</a>
+    </div>
+</body>
+</html>

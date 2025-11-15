@@ -1,0 +1,22 @@
+{
+    "nombres": [
+        "Jorge Ramírez", "Elena Silva", "Luis Hernández", "Carla Gómez", "Ricardo Pérez",
+        "Natalia Torres", "Javier Mendoza", "Patricia Romero", "Raúl Vargas", "Mónica Ruiz"
+    ],
+    "emails": [
+        "jorge@example.com", "elena@example.com", "luis@example.com", "carla@example.com",
+        "ricardo@example.com", "natalia@example.com", "javier@example.com", "patricia@example.com",
+        "raul@example.com", "monica@example.com"
+    ],
+    "celulares": [
+        "987654321", "876543210", "765432109", "654321098", "543210987",
+        "432109876", "321098765", "210987654", "109876543", "098765432"
+    ],
+    "descripciones": [
+        "Tomates frescos", "Lechuga crujiente", "Cebollas dulces", "Zanahorias tiernas", "Pimientos coloridos",
+        "Berenjenas brillantes", "Calabacines frescos", "Pepinos crocantes", "Espinacas frescas", "Brócolis verdes"
+    ],
+    "comunas": [
+        10101, 10102, 10201, 10202, 10301, 40105, 50204, 60113, 20101, 10303
+    ]
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fotos</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/fotos.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/base.css}" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <style>
+        .thumbnail { width: 120px; height: 120px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div th:replace="~{fragments/banner :: banner}"></div>
+    <h1>Fotos</h1>
+    <div class="fotos-productos">
+        <div th:each="fotoConComentario : ${fotosConComentario}" class="foto-item">
+            <a th:href="@{/uploads/medium/{filename}(filename=${fotoConComentario.foto.nombreArchivo})}" target="_blank">
+                <img th:src="@{/uploads/small/{filename}.jpg(filename=${fotoConComentario.foto.nombreArchivo})}" th:alt="Foto-Producto">
+            </a>
+            <p>Comentarios: <span th:text="${fotoConComentario.n}"></span></p>
+        </div>
+    </div>
+
+    <div th:if="${totalPages > 1}">
+        <ul class="pagination">
+            <li th:class="${currentPage == 0} ? 'disabled' : ''">
+                <a th:if="${currentPage > 0}" th:href="@{'/fotos?page=' + ${currentPage - 1}}">Anterior</a>
+                <span th:unless="${currentPage > 0}">Anterior</span>
+            </li>
+            <li th:each="pageNo : ${#numbers.sequence(0, totalPages - 1)}" th:class="${pageNo == currentPage} ? 'active' : ''">
+                <a th:href="@{'/fotos?page=' + ${pageNo}}">[[${pageNo + 1}]]</a>
+            </li>
+            <li th:class="${currentPage == totalPages - 1} ? 'disabled' : ''">
+                <a th:if="${currentPage < totalPages - 1}" th:href="@{'/fotos?page=' + ${currentPage + 1}}">Siguiente</a>
+                <span th:unless="${currentPage < totalPages - 1}">Siguiente</span>
+            </li>
+        </ul>
+    </div>
+    <script lang="javascript" th:src="@{/js/fotos.js}"></script>
+</body>
+</html>
